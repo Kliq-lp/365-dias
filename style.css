@@ -1,0 +1,116 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --fundo:#160a1c; --terminal:#12081a; --rosa:#ff7aa8; --rosa-claro:#ffc2d6;
+  --texto:#f6e8f2; --suave:#c9a8c4;
+}
+html,body{height:100%}
+body{
+  background:var(--fundo); color:var(--texto);
+  font-family:Georgia,'Times New Roman',serif;
+  overflow:hidden;
+}
+#palco{display:flex;flex-direction:column;height:100dvh}
+
+/* ---------- topo: o buquê ASCII ---------- */
+#topo{position:relative;flex:0 0 54dvh;min-height:300px}
+#buque{position:absolute;inset:0;width:100%;height:100%;display:block}
+#titulo{
+  position:absolute;top:max(10px,env(safe-area-inset-top));left:0;right:0;
+  text-align:center;pointer-events:none;
+  text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.9);
+}
+#titulo h1{font-size:clamp(24px,6.4vw,40px);font-weight:600;letter-spacing:.5px;color:#ffe3ee}
+#titulo h1 span{font-size:.85em}
+#titulo p{margin-top:2px;font-size:clamp(12px,3.4vw,16px);color:var(--rosa-claro);font-style:italic}
+
+/* ---------- embaixo: o código andando ---------- */
+#terminal-wrap{
+  flex:1 1 auto;display:flex;flex-direction:column;min-height:0;
+  background:var(--terminal);
+  border-top:1px solid rgba(255,122,168,.35);
+  box-shadow:0 -12px 40px rgba(255,90,150,.12);
+}
+#terminal-barra{
+  display:flex;align-items:center;gap:7px;
+  padding:9px 14px 7px;
+  font-family:'Courier New',ui-monospace,monospace;font-size:13px;color:var(--suave);
+}
+.bolinha{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+.b1{background:#ff5f57}.b2{background:#febc2e}.b3{background:#28c840}
+#arquivo{margin-left:6px;color:#e8cfe4}
+#contador{margin-left:auto;color:var(--rosa-claro);white-space:nowrap}
+#progresso{height:4px;background:rgba(255,122,168,.15)}
+#progresso-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#ff5c8a,#ff9ec0,#ffd166);
+  transition:width .18s linear;
+}
+#codigo{
+  flex:1 1 auto;overflow-y:auto;overflow-x:hidden;
+  padding:12px 16px 20px;
+  font-family:'Courier New',ui-monospace,SFMono-Regular,monospace;
+  font-size:clamp(12.5px,3.55vw,15px);line-height:1.55;
+  white-space:pre-wrap;word-break:break-word;
+  scrollbar-width:none;
+}
+#codigo::-webkit-scrollbar{display:none}
+#codigo .kw{color:#c792ea}
+#codigo .fn{color:#82aaff}
+#codigo .str{color:#ffd479}
+#codigo .num{color:#f78c6c}
+#codigo .com{color:#8fd6a4}
+#codigo .amor{color:#ffb3cd}
+#codigo .amor b{color:#ff7aa8;font-weight:700}
+#codigo .cursor::after{content:'▋';color:var(--rosa);animation:pisca .8s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+
+#controles{
+  display:flex;gap:10px;justify-content:flex-end;
+  padding:8px 14px calc(10px + env(safe-area-inset-bottom));
+}
+#controles button,.carta-botoes button{
+  font-family:inherit;cursor:pointer;border-radius:999px;
+  border:1px solid rgba(255,122,168,.55);
+  background:rgba(255,122,168,.12);color:#ffd9e7;
+  padding:8px 16px;font-size:14px;
+  transition:background .2s,transform .15s;
+}
+#controles button:active,.carta-botoes button:active{transform:scale(.96)}
+#controles button:hover,.carta-botoes button:hover{background:rgba(255,122,168,.28)}
+
+/* ---------- carta final ---------- */
+#carta-fundo{
+  position:fixed;inset:0;z-index:10;overflow-y:auto;
+  background:rgba(14,4,20,.72);backdrop-filter:blur(5px);
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:22px 14px calc(26px + env(safe-area-inset-bottom));
+}
+#carta-fundo[hidden]{display:none}
+#carta{
+  width:min(560px,100%);margin:auto;
+  background:linear-gradient(165deg,#fff7f3,#ffeef4 55%,#ffe3ee);
+  color:#4a2438;border-radius:20px;
+  padding:30px 26px 24px;text-align:center;
+  box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,122,168,.4);
+  animation:sobe .7s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes sobe{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
+.carta-flor{font-size:44px;line-height:1}
+#carta h2{font-size:clamp(24px,6vw,32px);margin:8px 0 16px;color:#b03060}
+#carta-texto{text-align:left;font-size:16.5px;line-height:1.72}
+#carta-texto p{margin-bottom:13px}
+.assinatura{text-align:right;font-size:19px;font-style:italic;color:#b03060;margin:4px 2px 20px}
+.carta-botoes{display:flex;flex-direction:column;gap:10px}
+.carta-botoes button{font-size:16px;padding:13px 18px}
+#btn-baixar{
+  background:linear-gradient(90deg,#ff5c8a,#ff7aa8);color:#fff;border:none;
+  font-weight:700;box-shadow:0 8px 24px rgba(255,92,138,.45);
+}
+#btn-rever{background:transparent;color:#b03060;border-color:rgba(176,48,96,.45)}
+.carta-nota{margin-top:14px;font-size:13px;color:#96617c;font-style:italic}
+
+@media (min-width:760px){
+  #palco{flex-direction:row}
+  #topo{flex:1 1 55%;min-height:0}
+  #terminal-wrap{flex:1 1 45%;border-top:none;border-left:1px solid rgba(255,122,168,.35)}
+}
