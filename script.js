@@ -1,6 +1,6 @@
 'use strict';
 /* ============================================================
-   buque.py — um buquê de código pra Bê 🌷
+   buque.py — um buquê de código pra Be 🌷
    chuva acorda as flores, o sol chama, o arco-íris comemora
    e 365 comentários de amor, um pra cada dia do nosso ano.
    ============================================================ */
@@ -75,35 +75,42 @@ const MEIOS = [
   'Seu abraço é onde meu mundo se ajeita.',
 ];
 const FECHOS = [
-  'Pra sempre, viu?', 'Te amo, Bê. ❤️', 'Hoje, amanhã e sempre.',
+  'Pra sempre, viu?', 'Te amo, Be. ❤️', 'Hoje, amanhã e sempre.',
   'Você é meu tudo.', 'Não troco você por nada.', 'Meu coração é seu.',
   'Que venham mil anos assim.', 'Você + eu = pra sempre.',
   'Te amo mais que ontem.', 'E menos que amanhã.',
   'Você é meu amor todinho.', 'Obrigado por existir.',
   'Meu amor por você só cresce.', 'Você é meu destino favorito.',
   'Te amo sem medida.', 'Pra toda a vida, amor.',
-  'Você é minha escolha diária.', 'Eternamente seu, seu Du.', 'Te amo, Bê. — Du', 'Pra sempre seu, Bê. ❤️',
+  'Você é minha escolha diária.', 'Eternamente seu, seu Du.', 'Te amo, Be. — Du', 'Pra sempre seu, Be. ❤️', 'Te amo, minha princesinha. ❤️', 'Minha princesinha, pra sempre. 👑',
 ];
 const ESPECIAIS = {
-  1:   'Dia um do nosso para sempre — e eu já sabia que era você. Te amo, Bê. ❤️',
+  1:   'Dia um do nosso para sempre, Rebeca — e eu já sabia que era você. Te amo, Rebeca. ❤️',
   7:   'Uma semana de nós e meu coração já tinha certeza: é você.',
   30:  'Um mês ao seu lado e eu já não imaginava a vida sem você.',
   50:  'Cinquenta dias te amando e cada um valeu ouro.',
-  100: 'Cem dias de nós! Se eu pudesse, te dava cem buquês hoje.',
-  150: 'Cento e cinquenta dias e meu amor só aprendeu a crescer.',
-  200: 'Duzentos dias do seu lado: a melhor decisão da minha vida.',
-  250: 'Duzentos e cinquenta dias e você continua sendo meu lugar favorito.',
-  278: 'Perto daqui a gente começou a brigar, Bê... e eu não vou fingir que não doeu.',
+  74:  'Rebeca, amanhã é 14 de março... e eu nem imaginava o apelido que estava pra nascer.',
+  75:  '14 de março: a Taynara chamou a namorada dela de princesinha, e eu vi que você também queria ser chamada assim, Rebeca.',
+  76:  'A partir desse dia eu comecei a te chamar de princesinha também — e combinou demais com você.',
+  77:  'Minha princesinha desde então... e pra sempre, viu?',
+  100: 'Cem dias de nós, minha princesinha! Se eu pudesse, te dava cem buquês hoje.',
+  110: 'Até aqui eu ainda te chamava de Rebeca, minha princesinha... mas um apelido novo estava chegando.',
+  111: 'Hoje eu comecei a te chamar de Be — e o apelido pegou de um jeito que virou seu nome no meu coração, minha princesinha. Te amo, Be. ❤️',
+  112: 'Be. Só de falar seu apelido eu já sorrio, princesinha.',
+  150: 'Cento e cinquenta dias, Be, e meu amor só aprendeu a crescer, minha princesinha.',
+  200: 'Duzentos dias do seu lado, Be: a melhor decisão da minha vida, princesinha.',
+  250: 'Duzentos e cinquenta dias e você continua sendo meu lugar favorito, Be, minha princesinha.',
+  278: 'Perto daqui a gente começou a brigar, Be... e eu não vou fingir que não doeu.',
   279: 'Teve dia difícil entre a gente, e mesmo assim meu coração continuou escolhendo você.',
-  280: 'Perto do dia 280 a gente começou a brigar... eu errei, Bê. Mas nada mudou no que eu sinto: eu te amo muito.',
+  280: 'Perto do dia 280 a gente começou a brigar... eu errei, Be. Mas nada mudou no que eu sinto: eu te amo muito.',
   281: 'Me desculpa pelos meus erros, amor. Eu sei que errei, e quero ser melhor pra você.',
-  282: 'Nada mudou, Bê: meu amor por você continua o mesmo, firme até nos dias difíceis.',
+  282: 'Nada mudou, Be: meu amor por você continua o mesmo, firme até nos dias difíceis.',
   283: 'Mesmo brigando, é do seu lado que eu quero ficar. Você é meu lar, até na tempestade.',
-  284: 'Eu te amo muito, Bê — não só nos dias bons, mas em todos eles, sem exceção.',
+  284: 'Eu te amo muito, Be — não só nos dias bons, mas em todos eles, sem exceção.',
   285: 'A gente atravessa o que vier, juntos. Eu te escolho hoje, amanhã e sempre. — seu Du ❤️',
   300: 'Trezentos dias te amando — e eu faria tudo de novo, do mesmo jeito.',
   364: 'Amanhã faz um ano... e eu te amo mais do que no primeiro dia.',
-  365: '365 dias, 365 motivos, um só coração: o meu, que é seu. Feliz 1 ano, Bê! 🌷❤️',
+  365: '365 dias, 365 motivos, um só coração: o meu, que é seu. Feliz 1 ano, Be, minha princesinha! 🌷❤️',
 };
 
 function rngSemeado(seed) {
@@ -127,25 +134,30 @@ function gerarComentarios() {
     usados.add(texto);
     lista.push(texto);
   }
+  // linha do tempo dos apelidos: Rebeca -> princesinha (dia 75, 14 de março) -> Be (dia 111)
+  for (let i = 0; i < lista.length; i++) {
+    const dia = i + 1;
+    if (dia < 75) lista[i] = lista[i].replace(/\bBe\b/g, 'Rebeca').replace(/minha princesinha/g, 'Rebeca').replace(/princesinha/g, 'Rebeca');
+    else if (dia < 111) lista[i] = lista[i].replace(/\bBe\b/g, 'princesinha');
+  }
   for (const [dia, texto] of Object.entries(ESPECIAIS)) lista[Number(dia) - 1] = texto;
   return lista;
 }
 const COMENTARIOS = gerarComentarios();
 
 const CARTA = [
-  'Bê, meu amor,',
+  'Be, meu amor,',
   'Hoje faz um ano que a minha vida ficou mais bonita. Um ano do seu sorriso arrumando meus dias, da sua risada sendo meu som favorito e do seu abraço sendo meu lugar seguro.',
   'Eu queria muito te entregar um buquê de verdade hoje, daqueles bem grandes, com tulipas de todas as cores. Mas a grana tá curta, amor — e eu não ia deixar nosso primeiro ano passar em branco por causa disso.',
   'Então eu fiz o que eu sei fazer: programei um buquê pra você. 🌷 Nele, a chuva acorda as flores, o sol chama cada pétala, o arco-íris comemora — e embaixo roda um código com 365 comentários de amor, um pra cada dia que eu te amei nesse ano. E olha a vantagem: esse buquê nunca murcha. Igualzinho ao meu amor por você.',
-  'E eu preciso te falar uma coisa com sinceridade, Bê: perto do dia 280 a gente começou a brigar. Eu errei, amor, e me desculpa por isso. Mas nada mudou no que eu sinto por você — eu te amo muito, do mesmo jeito de sempre, e é com você que eu quero atravessar até os dias difíceis.',
   'Obrigado por ficar, por me escolher todos os dias, por acreditar em mim e por transformar minha vida sem nem perceber. Você é meu lar, minha calma e minha melhor história.',
-  'Feliz 1 ano de namoro, Bê, meu amor. Que venham muitos e muitos anos — e nos próximos, prometo, o buquê de verdade vem junto. Mas esse aqui, o de código, é só seu, pra sempre.',
+  'Feliz 1 ano de namoro, Be, minha princesinha. Que venham muitos e muitos anos — e nos próximos, prometo, o buquê de verdade vem junto. Mas esse aqui, o de código, é só seu, pra sempre.',
   'Te amo. Hoje, amanhã e em todos os dias que vierem. ❤️',
 ];
 
 function gerarTxt() {
   const linhas = [
-    '🌷 UM BUQUÊ PRA VOCÊ, BÊ 🌷',
+    '🌷 UM BUQUÊ PRA VOCÊ, BE 🌷',
     '365 dias · 365 motivos · 1 ano de nós',
     '========================================',
     '',
@@ -154,7 +166,7 @@ function gerarTxt() {
     'rain()        # a chuva acorda as flores',
     'sunshine()    # o sol chama cada pétala',
     'rainbow()     # e o céu comemora junto',
-    'florescer("Bê")',
+    'florescer("Be")',
     '',
     'for dia in range(1, 366):',
   ];
@@ -162,7 +174,7 @@ function gerarTxt() {
     linhas.push(`        # dia ${String(i + 1).padStart(3, '0')} — ${texto}`);
   });
   linhas.push(
-    '    print("te amo, Bê ❤️")',
+    '    print("te amo, Be ❤️")',
     '',
     '========================================',
     '💌 A CARTA',
@@ -250,7 +262,7 @@ function desenhar(t){
     if(abre>.25||festa){ctx.fillStyle=p.cor;ctx.globalAlpha=.9;
       ctx.fillText(festa?'♥':p.c,p.x*W,p.y*H);ctx.globalAlpha=1;}});
   const tul=Math.round(15*abre);
-  statsEl.textContent=`${abre>=1?'in bloom':'abrindo…'}   tulips ${tul}/15   petals ${Math.round(90*abre)}   falling ${abre>.25?14:0}\nletters ${GRADE.letters.toLocaleString('pt-BR')}   ·   pra você, Bê 🌷`;
+  statsEl.textContent=`${abre>=1?'in bloom':'abrindo…'}   tulips ${tul}/15   petals ${Math.round(90*abre)}   falling ${abre>.25?14:0}\nletters ${GRADE.letters.toLocaleString('pt-BR')}   ·   pra você, Be 🌷`;
 }
 let ult=0;
 (function loop(t){requestAnimationFrame(loop);if(t-ult<33)return;ult=t;desenhar(t);})(performance.now());
@@ -286,11 +298,11 @@ const CODIGO=[
  '    <span class="fn">rain</span>()        <span class="com"># a chuva acorda as flores</span>',
  '    <span class="fn">sunshine</span>()    <span class="com"># o sol chama cada pétala</span>',
  '    <span class="fn">rainbow</span>()     <span class="com"># e o céu comemora junto</span>',
- '    <span class="fn">florescer</span>(<span class="str">"Bê"</span>)',
+ '    <span class="fn">florescer</span>(<span class="str">"Be"</span>)',
  '    <span class="com"># floresceu. agora, um comentário pra cada dia nosso:</span>',
  '    <span class="kw">for</span> dia <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">366</span>):',
 ];
-const FECHO=['        <span class="fn">print</span>(<span class="str">"te amo, Bê ❤️"</span>)',
+const FECHO=['        <span class="fn">print</span>(<span class="str">"te amo, Be ❤️"</span>)',
  '    <span class="kw">return</span> <span class="str">"para sempre"</span>','',
  '<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:','    <span class="fn">main</span>()'];
 let dia=0,rapido=false,timer=null,geracao=0,linhaN=0,comecou=false;
