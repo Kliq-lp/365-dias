@@ -150,7 +150,7 @@ function gerarTxt() {
     'for dia in range(1, 366):',
   ];
   COMENTARIOS.forEach((texto, i) => {
-    linhas.push(`    # dia ${String(i + 1).padStart(3, '0')} — ${texto}`);
+    linhas.push(`        # dia ${String(i + 1).padStart(3, '0')} — ${texto}`);
   });
   linhas.push(
     '    print("te amo, Rebeca ❤️")',
@@ -322,7 +322,6 @@ function baixarTxt(){
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([gerarTxt()],{type:'text/plain;charset=utf-8'}));
   a.download='buque-pra-rebeca-365-dias.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
-document.getElementById('btn-baixar').addEventListener('click',baixarTxt);
 document.getElementById('btn-baixar2').addEventListener('click',baixarTxt);
 document.getElementById('btn-rever').addEventListener('click',()=>{
   geracao++;comecou=false;floresceu=false;dia=0;linhaN=0;codigoEl.innerHTML='';
