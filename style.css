@@ -1,28 +1,28 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{background:#000;color:#e8e8e8;font-family:"Courier New",ui-monospace,monospace;overflow:hidden}
+body{background:#000;color:#e8e8e8;font-family:"VT323","Courier New",ui-monospace,monospace;overflow:hidden}
 #palco{display:flex;flex-direction:column;height:100dvh;max-width:560px;margin:0 auto}
 #topo{flex:0 0 56dvh;position:relative;background:#000}
 #buque{position:absolute;inset:0;width:100%;height:100%;display:block}
-#stats{padding:2px 14px 6px;font-size:11.5px;white-space:pre;overflow:hidden;line-height:1.45;color:#d9d9d9;background:#000;white-space:pre-wrap}
+#stats{padding:2px 14px 6px;font-size:16px;color:#7dff9a;text-shadow:0 0 6px #2aff5a55;white-space:pre;overflow:hidden;line-height:1.45;color:#d9d9d9;background:#000;white-space:pre-wrap}
 #terminal-wrap{flex:1;display:flex;flex-direction:column;min-height:0;background:#0b0e14;border-top:1px solid #1c2333}
-#terminal-barra{display:flex;align-items:center;gap:10px;padding:7px 12px;background:#11151f;font-size:12.5px;color:#c9d1d9}
+#terminal-barra{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;padding:5px 12px;background:#050805;font-size:16px;color:#c9d1d9}
 #arquivo{color:#fff}
-#running{color:#ff7b93;margin-left:auto;font-size:11.5px}
-#contador{color:#ffb3cd;font-size:11.5px}
+#running{color:#ff7b93;margin-left:auto;font-size:16px}
+#contador{color:#ffb3cd;font-size:16px}
 #progresso{height:3px;background:#1c2333}
 #progresso-fill{height:100%;width:0;background:linear-gradient(90deg,#ff7096,#ffd166);transition:width .2s}
-#codigo{flex:1;overflow-y:auto;padding:8px 0 14px;font-size:12.5px;line-height:1.55;scrollbar-width:none}
+#codigo{flex:1;overflow-y:auto;padding:8px 0 14px;font-size:18px;line-height:1.35;background:#020402;scrollbar-width:none}
 #codigo::-webkit-scrollbar{display:none}
 .linha{display:flex;gap:10px;padding:0 12px 0 0;white-space:pre-wrap;word-break:break-word}
-.linha .num-linha{flex:0 0 34px;text-align:right;color:#4a5568;user-select:none}
-.linha .txt{flex:1;color:#c9d1d9}
-.kw{color:#ff7b93}.fn{color:#82aaff}.str{color:#c3e88d}.num{color:#f78c6c}
-.com{color:#5c6773;font-style:italic}
-.amor{color:#ffb3cd}.amor b{color:#ff7096}
+.linha .num-linha{flex:0 0 38px;text-align:right;color:#2f7a44;user-select:none}
+.linha .txt{flex:1;color:#7dff9a;text-shadow:0 0 5px #2aff5a44}
+.kw{color:#ff7b93}.fn{color:#6ee7ff}.str{color:#ffe27a}.num{color:#ffb86b}
+.com{color:#4da866}
+.amor{color:#ffb3cd;text-shadow:0 0 6px #ff709655}.amor b{color:#ff8fab}
 #controles{display:flex;gap:10px;padding:8px 12px 2px}
-#controles button{flex:1;background:#161c2a;color:#ffd6e0;border:1px solid #2a3350;
+#controles button{flex:1;font-size:17px;background:#161c2a;color:#ffd6e0;border:1px solid #2a3350;
  border-radius:999px;padding:9px;font-family:inherit;font-size:13px;cursor:pointer}
 #credito{text-align:center;font-size:10.5px;color:#4a5568;padding:5px 0 8px}
 #carta-fundo{position:fixed;inset:0;background:rgba(0,0,0,.82);display:flex;
@@ -42,7 +42,9 @@ body{background:#000;color:#e8e8e8;font-family:"Courier New",ui-monospace,monosp
 #btn-declaracao{line-height:1.5}
 #declaracao-fundo{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:20;display:flex;padding:14px}
 #declaracao{background:#0b0e14;border:1px solid #2a3350;border-radius:16px;width:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;max-height:94dvh;padding:14px}
-#declaracao-barra{display:flex;justify-content:space-between;color:#fff;font-size:12.5px;padding-bottom:10px}
-#running2{color:#ff7b93;font-size:11.5px}
-#declaracao-codigo{overflow-y:auto;font-size:12px;line-height:1.55;padding:6px 0 12px;scrollbar-width:none}
+#declaracao-barra{display:flex;justify-content:space-between;color:#7dff9a;font-size:17px;padding-bottom:10px}
+#running2{color:#ff7b93;font-size:16px}
+#declaracao-codigo{overflow-y:auto;font-size:18px;line-height:1.35;background:#020402;padding:6px 0 12px;scrollbar-width:none}
 #declaracao-codigo::-webkit-scrollbar{display:none}
+
+#codigo,#declaracao-codigo{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}

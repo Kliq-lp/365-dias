@@ -1,6 +1,6 @@
 'use strict';
 /* ============================================================
-   buque.py — um buquê de código pra Rebeca 🌷
+   buque.py — um buquê de código pra Bê 🌷
    chuva acorda as flores, o sol chama, o arco-íris comemora
    e 365 comentários de amor, um pra cada dia do nosso ano.
    ============================================================ */
@@ -75,17 +75,17 @@ const MEIOS = [
   'Seu abraço é onde meu mundo se ajeita.',
 ];
 const FECHOS = [
-  'Pra sempre, viu?', 'Te amo, Rebeca. ❤️', 'Hoje, amanhã e sempre.',
+  'Pra sempre, viu?', 'Te amo, Bê. ❤️', 'Hoje, amanhã e sempre.',
   'Você é meu tudo.', 'Não troco você por nada.', 'Meu coração é seu.',
   'Que venham mil anos assim.', 'Você + eu = pra sempre.',
   'Te amo mais que ontem.', 'E menos que amanhã.',
   'Você é meu amor todinho.', 'Obrigado por existir.',
   'Meu amor por você só cresce.', 'Você é meu destino favorito.',
   'Te amo sem medida.', 'Pra toda a vida, amor.',
-  'Você é minha escolha diária.', 'Eternamente seu, Carlos.',
+  'Você é minha escolha diária.', 'Eternamente seu, seu Du.', 'Te amo, Bê. — Du', 'Pra sempre seu, Bê. ❤️',
 ];
 const ESPECIAIS = {
-  1:   'Dia um do nosso para sempre — e eu já sabia que era você. Te amo, Rebeca. ❤️',
+  1:   'Dia um do nosso para sempre — e eu já sabia que era você. Te amo, Bê. ❤️',
   7:   'Uma semana de nós e meu coração já tinha certeza: é você.',
   30:  'Um mês ao seu lado e eu já não imaginava a vida sem você.',
   50:  'Cinquenta dias te amando e cada um valeu ouro.',
@@ -95,7 +95,7 @@ const ESPECIAIS = {
   250: 'Duzentos e cinquenta dias e você continua sendo meu lugar favorito.',
   300: 'Trezentos dias te amando — e eu faria tudo de novo, do mesmo jeito.',
   364: 'Amanhã faz um ano... e eu te amo mais do que no primeiro dia.',
-  365: '365 dias, 365 motivos, um só coração: o meu, que é seu. Feliz 1 ano, Rebeca! 🌷❤️',
+  365: '365 dias, 365 motivos, um só coração: o meu, que é seu. Feliz 1 ano, Bê! 🌷❤️',
 };
 
 function rngSemeado(seed) {
@@ -125,18 +125,18 @@ function gerarComentarios() {
 const COMENTARIOS = gerarComentarios();
 
 const CARTA = [
-  'Rebeca, meu amor,',
+  'Bê, meu amor,',
   'Hoje faz um ano que a minha vida ficou mais bonita. Um ano do seu sorriso arrumando meus dias, da sua risada sendo meu som favorito e do seu abraço sendo meu lugar seguro.',
   'Eu queria muito te entregar um buquê de verdade hoje, daqueles bem grandes, com tulipas de todas as cores. Mas a grana tá curta, amor — e eu não ia deixar nosso primeiro ano passar em branco por causa disso.',
   'Então eu fiz o que eu sei fazer: programei um buquê pra você. 🌷 Nele, a chuva acorda as flores, o sol chama cada pétala, o arco-íris comemora — e embaixo roda um código com 365 comentários de amor, um pra cada dia que eu te amei nesse ano. E olha a vantagem: esse buquê nunca murcha. Igualzinho ao meu amor por você.',
   'Obrigado por ficar, por me escolher todos os dias, por acreditar em mim e por transformar minha vida sem nem perceber. Você é meu lar, minha calma e minha melhor história.',
-  'Feliz 1 ano de namoro, meu amor. Que venham muitos e muitos anos — e nos próximos, prometo, o buquê de verdade vem junto. Mas esse aqui, o de código, é só seu, pra sempre.',
+  'Feliz 1 ano de namoro, Bê, meu amor. Que venham muitos e muitos anos — e nos próximos, prometo, o buquê de verdade vem junto. Mas esse aqui, o de código, é só seu, pra sempre.',
   'Te amo. Hoje, amanhã e em todos os dias que vierem. ❤️',
 ];
 
 function gerarTxt() {
   const linhas = [
-    '🌷 UM BUQUÊ PRA VOCÊ, REBECA 🌷',
+    '🌷 UM BUQUÊ PRA VOCÊ, BÊ 🌷',
     '365 dias · 365 motivos · 1 ano de nós',
     '========================================',
     '',
@@ -145,7 +145,7 @@ function gerarTxt() {
     'rain()        # a chuva acorda as flores',
     'sunshine()    # o sol chama cada pétala',
     'rainbow()     # e o céu comemora junto',
-    'florescer("Rebeca")',
+    'florescer("Bê")',
     '',
     'for dia in range(1, 366):',
   ];
@@ -153,14 +153,14 @@ function gerarTxt() {
     linhas.push(`        # dia ${String(i + 1).padStart(3, '0')} — ${texto}`);
   });
   linhas.push(
-    '    print("te amo, Rebeca ❤️")',
+    '    print("te amo, Bê ❤️")',
     '',
     '========================================',
     '💌 A CARTA',
     '========================================',
     '',
     ...CARTA.flatMap(p => [p, '']),
-    '— Carlos ❤️',
+    '— seu Du ❤️',
     '',
     '(buquê de código feito com amor — esse nunca murcha 🌷)',
     '(inspirado em @ascthitics)',
@@ -241,7 +241,7 @@ function desenhar(t){
     if(abre>.25||festa){ctx.fillStyle=p.cor;ctx.globalAlpha=.9;
       ctx.fillText(festa?'♥':p.c,p.x*W,p.y*H);ctx.globalAlpha=1;}});
   const tul=Math.round(15*abre);
-  statsEl.textContent=`${abre>=1?'in bloom':'abrindo…'}   tulips ${tul}/15   petals ${Math.round(90*abre)}   falling ${abre>.25?14:0}\nletters ${GRADE.letters.toLocaleString('pt-BR')}   ·   pra você, Rebeca 🌷`;
+  statsEl.textContent=`${abre>=1?'in bloom':'abrindo…'}   tulips ${tul}/15   petals ${Math.round(90*abre)}   falling ${abre>.25?14:0}\nletters ${GRADE.letters.toLocaleString('pt-BR')}   ·   pra você, Bê 🌷`;
 }
 let ult=0;
 (function loop(t){requestAnimationFrame(loop);if(t-ult<33)return;ult=t;desenhar(t);})(performance.now());
@@ -277,11 +277,11 @@ const CODIGO=[
  '    <span class="fn">rain</span>()        <span class="com"># a chuva acorda as flores</span>',
  '    <span class="fn">sunshine</span>()    <span class="com"># o sol chama cada pétala</span>',
  '    <span class="fn">rainbow</span>()     <span class="com"># e o céu comemora junto</span>',
- '    <span class="fn">florescer</span>(<span class="str">"Rebeca"</span>)',
+ '    <span class="fn">florescer</span>(<span class="str">"Bê"</span>)',
  '    <span class="com"># floresceu. agora, um comentário pra cada dia nosso:</span>',
  '    <span class="kw">for</span> dia <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">366</span>):',
 ];
-const FECHO=['        <span class="fn">print</span>(<span class="str">"te amo, Rebeca ❤️"</span>)',
+const FECHO=['        <span class="fn">print</span>(<span class="str">"te amo, Bê ❤️"</span>)',
  '    <span class="kw">return</span> <span class="str">"para sempre"</span>','',
  '<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:','    <span class="fn">main</span>()'];
 let dia=0,rapido=false,timer=null,geracao=0,linhaN=0,comecou=false;
