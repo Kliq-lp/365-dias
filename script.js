@@ -220,10 +220,13 @@ function desenhar(t){
   /* sequência: 0-2.6 chuva revela | 2.6-6.2 abre (mudo->vivo) | depois fica aberto */
   const revela=suave(s/2.6), abre=suave((s-2.6)/3.6);
   if(abre>=1&&!floresceu){floresceu=true;comecarComentarios();}
-  const bw=Math.min(W*.94,H*.80), bh=bw*GRADE.rows*4.2/(GRADE.cols*3.4);
-  const bx=(W-bw)/2+Math.sin(t*.0006)*1.5, by=(H-bh)/2;
+  const bw=Math.min(W*.80,H*.70), bh=bw*GRADE.rows*4.2/(GRADE.cols*3.4);
+  const bx=(W-bw)/2+Math.sin(t*.0006)*1.5, by=(H-bh)/2+8;
   const esc=.965+.035*abre, dw=bw*esc, dh=bh*esc, dx=bx+(bw-dw)/2, dy=by+(bh-dh)/2;
+  /* inclinação igual ao vídeo: topo pra direita, laço embaixo à esquerda (~10°) */
+  const ang=(10+Math.sin(t*.0006)*.6)*Math.PI/180, cx=W/2, cy=H*.52;
   ctx.save();ctx.beginPath();ctx.rect(0,0,W,H*revela);ctx.clip();
+  ctx.translate(cx,cy);ctx.rotate(ang);ctx.translate(-cx,-cy);
   ctx.globalAlpha=1;ctx.drawImage(dim,dx,dy,dw,dh);
   if(abre>0){ctx.globalAlpha=abre;ctx.drawImage(full,dx,dy,dw,dh);ctx.globalAlpha=1;}
   ctx.restore();
