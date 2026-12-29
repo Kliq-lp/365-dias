@@ -6,33 +6,29 @@
 <title>Um buquê pra você, Rebeca 🌷</title>
 <meta name="description" content="365 dias, 365 motivos. Um buquê de código que nunca murcha.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main id="palco">
   <section id="topo">
-    <canvas id="buque" aria-label="Buquê de tulipas em arte ASCII animada"></canvas>
-    <div id="titulo">
-      <h1>pra você, Rebeca <span>🌷</span></h1>
-      <p>365 dias · 365 motivos</p>
-    </div>
+    <canvas id="buque" aria-label="Buquê de quinze tulipas feito de milhares de letrinhas coloridas"></canvas>
   </section>
-
+  <pre id="stats">abrindo…</pre>
   <section id="terminal-wrap">
     <div id="terminal-barra">
-      <span class="bolinha b1"></span><span class="bolinha b2"></span><span class="bolinha b3"></span>
       <span id="arquivo">buque.py</span>
+      <span id="running">● running · 30 fps</span>
       <span id="contador">dia 0 de 365 ❤️</span>
     </div>
     <div id="progresso"><div id="progresso-fill"></div></div>
-    <pre id="codigo" aria-live="off"></pre>
+    <div id="codigo" aria-live="off"></div>
     <div id="controles">
       <button id="btn-velocidade" type="button">⏩ acelerar</button>
       <button id="btn-pular" type="button">pular pro final 💌</button>
     </div>
+    <p id="credito">inspirado em @ascthitics</p>
   </section>
 </main>
-
 <div id="carta-fundo" hidden>
   <article id="carta">
     <div class="carta-flor">🌷</div>
@@ -40,13 +36,24 @@
     <div id="carta-texto"></div>
     <p class="assinatura">— Carlos ❤️</p>
     <div class="carta-botoes">
+      <button id="btn-declaracao" type="button">talvez você não notou, mas o código era uma declaração 💌<br><b>ler código</b></button>
       <button id="btn-baixar" type="button">⬇️ baixar o .txt com os 365</button>
       <button id="btn-rever" type="button">↺ rever do começo</button>
     </div>
-    <p class="carta-nota">o .txt guarda os 365 comentários e esta carta, pra você reler quando quiser 💾</p>
+    <p class="carta-nota">o .txt guarda os 365 comentários e esta carta, pra você reler quando quiser 💾<br>inspirado em @ascthitics</p>
   </article>
 </div>
-
-<script src="script.js?v=2"></script>
+<div id="declaracao-fundo" hidden>
+  <div id="declaracao">
+    <div id="declaracao-barra"><span>declaracao.py</span><span id="running2">● running · 30 fps</span></div>
+    <div id="declaracao-codigo"></div>
+    <div class="carta-botoes">
+      <button id="btn-baixar2" type="button">⬇️ baixar o .txt</button>
+      <button id="btn-fechar-declaracao" type="button">fechar</button>
+    </div>
+    <p class="carta-nota">inspirado em @ascthitics</p>
+  </div>
+</div>
+<script src="script.js?v=3"></script>
 </body>
 </html>
