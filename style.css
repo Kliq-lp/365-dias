@@ -19,7 +19,7 @@ body{
   text-align:center;pointer-events:none;
   text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.9);
 }
-#titulo h1{font-size:clamp(24px,6.4vw,40px);font-weight:600;letter-spacing:.5px;color:#ffe3ee}
+#titulo h1{font-size:clamp(17px,4.6vw,26px);font-weight:600;letter-spacing:.5px;color:#ffe3ee}
 #titulo h1 span{font-size:.85em}
 #titulo p{margin-top:2px;font-size:clamp(12px,3.4vw,16px);color:var(--rosa-claro);font-style:italic}
 

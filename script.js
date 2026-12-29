@@ -167,10 +167,10 @@ function gerarTxt() {
   return linhas.join('\n');
 }
 
-/* ---------------- o buquê ASCII ---------------- */
+/* ---------------- o buquê ASCII (15 tulipas, igual ao vídeo) ---------------- */
 const canvas = document.getElementById('buque');
 const ctx = canvas.getContext('2d');
-let W = 0, H = 0, COLS = 52, ROWS = 34, CW = 10, CH = 14;
+let W = 0, H = 0, COLS = 64, ROWS = 44, CW = 8, CH = 10;
 
 function ajustarCanvas() {
   const r = canvas.parentElement.getBoundingClientRect();
@@ -179,50 +179,89 @@ function ajustarCanvas() {
   canvas.width = Math.round(W * dpr);
   canvas.height = Math.round(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  COLS = W < 520 ? 64 : 88;
   CW = W / COLS;
-  CH = CW * 1.32;
-  ROWS = Math.max(24, Math.floor(H / CH));
-  ctx.font = `bold ${Math.round(CH)}px "Courier New", monospace`;
+  CH = CW * 1.22;
+  ROWS = Math.max(30, Math.floor(H / CH));
+  ctx.font = `bold ${Math.ceil(CH)}px "Courier New", ui-monospace, monospace`;
   ctx.textBaseline = 'top';
 }
 window.addEventListener('resize', ajustarCanvas);
 
-const FLORES = [
-  { x: .50, y: .235, s: 1.30, cor: '#ff4d7e', clara: '#ff9ec0', escura: '#c9184a' },
-  { x: .30, y: .26, s: 1.15, cor: '#ff7aa8', clara: '#ffc2d6', escura: '#e75480' },
-  { x: .70, y: .26, s: 1.15, cor: '#ff5c5c', clara: '#ffb3a7', escura: '#d90429' },
-  { x: .16, y: .36, s: 1.05, cor: '#c77dff', clara: '#e0aaff', escura: '#9d4edd' },
-  { x: .84, y: .36, s: 1.05, cor: '#ff8fab', clara: '#ffd6e0', escura: '#fb6f92' },
-  { x: .40, y: .34, s: 1.10, cor: '#ffb703', clara: '#ffe29a', escura: '#fb8500' },
-  { x: .60, y: .34, s: 1.10, cor: '#ff7096', clara: '#ffc2d6', escura: '#ff477e' },
-  { x: .25, y: .45, s: .95,  cor: '#ff9770', clara: '#ffd6ba', escura: '#f15bb5' },
-  { x: .75, y: .45, s: .95,  cor: '#f15bb5', clara: '#ffc8dd', escura: '#c9184a' },
+/* 15 tulipas: 3 fileiras de 5, como no vídeo */
+const PALETA = [
+  ['#ff5c8a','#ffc2d6','#c9184a'], ['#ff4040','#ffb3a7','#a4133c'],
+  ['#ffd166','#fff3b0','#fb8500'], ['#c77dff','#e0aaff','#7b2cbf'],
+  ['#ffffff','#ffeef4','#ff8fab'], ['#ff7aa8','#ffd6e0','#e75480'],
+  ['#ff9770','#ffd6ba','#e36414'], ['#f15bb5','#ffc8dd','#9d0208'],
 ];
+const FLORES = [];
+for (let fileira = 0; fileira < 3; fileira++) {
+  for (let i = 0; i < 5; i++) {
+    const n = fileira * 5 + i;
+    FLORES.push({
+      x: 0.10 + i * 0.20 + (fileira === 1 ? 0.045 : fileira === 2 ? -0.02 : 0),
+      base: 0.66 + fileira * 0.13,          // chão da fileira
+      altura: 0.30 + fileira * 0.075 + ((n * 37) % 5) * 0.010,
+      s: 0.66 + fileira * 0.13,
+      cor: PALETA[n % PALETA.length],
+      fase: n * 1.37,
+      atraso: (n % 5) * 0.045 + fileira * 0.05,
+    });
+  }
+}
+
+/* moldes da tulipa: botão fechado -> abrindo -> aberta (# cor, @ clara, % escura, * centro) */
 const MOLDES = [
-  [' .@. ', ' @@@ ', ' @@@ ', '  V  '],
-  ['\\@ @/', ' @@@ ', ' @@@ ', '  V  '],
-  ['\\@*@/', '(@o@)', ' @@@ ', ' \\V/ '],
+  [
+    '    /\\    ',
+    '   /##\\   ',
+    '  /#@@@#\\  ',
+    '  |#%%#|  ',
+    '  |####|  ',
+    '   \\##/   ',
+    '    \\/    ',
+  ],
+  [
+    ' \\  #  /  ',
+    '  \\###/   ',
+    ' /#@@@#\\  ',
+    ' |#%%%#|  ',
+    ' |#####|  ',
+    '  \\###/   ',
+    '   \\_/    ',
+  ],
+  [
+    '\\#  #  #/ ',
+    ' \\# # #/  ',
+    '  \\#*#/*  ',
+    ' |#@@@#|  ',
+    ' |#%%%#|  ',
+    '  \\###/   ',
+    '   \\_/    ',
+  ],
 ];
-const estrelas = Array.from({ length: 70 }, () => ({
-  x: Math.random(), y: Math.random() * .8, c: Math.random() < .25 ? '+' : '.',
-  f: Math.random() * Math.PI * 2,
+
+const estrelas = Array.from({ length: 80 }, () => ({
+  x: Math.random(), y: Math.random() * .62,
+  c: Math.random() < .22 ? '+' : '.', f: Math.random() * Math.PI * 2,
 }));
-const chuva = Array.from({ length: 110 }, () => ({
-  x: Math.random(), y: Math.random(), v: .5 + Math.random() * .8,
-  c: ['|', "'", ':', '¦'][Math.floor(Math.random() * 4)],
+const chuva = Array.from({ length: 150 }, () => ({
+  x: Math.random(), y: Math.random(), v: .55 + Math.random() * .9,
+  c: ['|', "'", ':', '¦', 'i'][Math.floor(Math.random() * 5)],
 }));
-const petalas = Array.from({ length: 46 }, () => novaPetala(true));
+const petalas = Array.from({ length: 36 }, () => novaPetala(true));
 function novaPetala(espalhada) {
   return {
     x: Math.random(), y: espalhada ? Math.random() : -0.05,
-    v: .018 + Math.random() * .035, f: Math.random() * Math.PI * 2,
-    c: ['o', '*', '<3', '~', '♥'][Math.floor(Math.random() * 5)],
+    v: .02 + Math.random() * .03, f: Math.random() * Math.PI * 2,
+    c: ['o', '*', '~', '♥'][Math.floor(Math.random() * 4)],
     cor: ['#ff8fab', '#ffb3cd', '#ff7096', '#ffd6e0'][Math.floor(Math.random() * 4)],
   };
 }
 
-let progresso = 0;       // 0..1 — quanto dos 365 já rolou
-let explosaoAte = 0;     // corações extras no final
+let progresso = 0;
+let explosaoAte = 0;
 const clamp01 = v => Math.max(0, Math.min(1, v));
 const suave = v => { v = clamp01(v); return v * v * (3 - 2 * v); };
 
@@ -230,132 +269,124 @@ function porCelula(gx, gy, ch, cor, alpha = 1) {
   if (alpha <= 0.01) return;
   ctx.globalAlpha = alpha;
   ctx.fillStyle = cor;
-  ctx.fillText(ch, gx * CW, gy * CH);
+  ctx.fillText(ch, Math.round(gx) * CW, Math.round(gy) * CH);
   ctx.globalAlpha = 1;
+}
+function texto(gx, gy, str, cor, alpha = 1) {
+  [...str].forEach((c, i) => { if (c !== ' ') porCelula(gx + i, gy, c, cor, alpha); });
+}
+
+/* sequência do vídeo em loop de 14s:
+   chuva acorda -> sol -> abre sob arco-íris -> fecha -> repete */
+function fases(t) {
+  const s = (t / 1000) % 14;
+  return {
+    chuva: s < 3 ? 1 : s < 4 ? 1 - (s - 3) : 0,
+    sol: suave((s - 3) / 1.6) * (s > 12 ? 1 - suave((s - 12) / 1.6) : 1),
+    abertura: suave((s - 3.6) / 2.6) * (s > 11 ? 1 - suave((s - 11) / 2.4) : 1),
+    arco: suave((s - 5) / 2) * (s > 11 ? 1 - suave((s - 11) / 2.4) : 1),
+  };
 }
 
 function desenhar(t) {
-  const p = progresso;
-  const abertura = suave((p - 0.04) / 0.34);
-  const chuvaForca = p < 0.16 ? 1 - suave(p / 0.16) : 0;
-  const solForca = suave((p - 0.06) / 0.16);
-  const arcoForca = suave((p - 0.14) / 0.22);
-
-  const fundo = ctx.createLinearGradient(0, 0, 0, H);
-  fundo.addColorStop(0, '#241031');
-  fundo.addColorStop(.55, '#33143d');
-  fundo.addColorStop(1, '#1c0b26');
-  ctx.fillStyle = fundo;
+  const F = fases(t);
+  ctx.fillStyle = '#0d0a14';
   ctx.fillRect(0, 0, W, H);
 
   for (const e of estrelas) {
-    const brilho = .25 + .55 * Math.abs(Math.sin(t * .001 + e.f));
-    porCelula(e.x * COLS, e.y * ROWS, e.c, '#ffe9f3', brilho * (1 - solForca * .5));
+    const brilho = .2 + .5 * Math.abs(Math.sin(t * .001 + e.f));
+    porCelula(e.x * COLS, e.y * ROWS, e.c, '#d8cdea', brilho * (1 - F.sol * .55));
   }
 
-  /* arco-íris de caracteres */
-  if (arcoForca > 0) {
-    const cores = ['#ff5c5c', '#ff9f45', '#ffd166', '#7bd88a', '#5cc8ff', '#c77dff'];
-    const cx = COLS / 2, cy = ROWS * .86;
+  /* arco-íris de caracteres atrás das tulipas */
+  if (F.arco > 0) {
+    const cores = ['#ff4040', '#ff9f45', '#ffd166', '#57cc5e', '#4cc9f0', '#9d4edd'];
+    const cx = COLS / 2, cy = ROWS * .94;
     cores.forEach((cor, i) => {
-      const raio = COLS * (.46 - i * .028);
-      for (let a = Math.PI; a <= Math.PI * 2; a += .045) {
+      const raio = COLS * (.52 - i * .032);
+      for (let a = Math.PI; a <= Math.PI * 2; a += .055) {
         const gx = cx + Math.cos(a) * raio;
-        const gy = cy + Math.sin(a) * raio * (CH / CW) * .62;
-        if (gy < ROWS * .06) continue;
-        porCelula(gx, gy, '~', cor, arcoForca * .8);
+        const gy = cy + Math.sin(a) * raio * .78;
+        if (gy < 1 || gy > ROWS * .9) continue;
+        porCelula(gx, gy, '~', cor, F.arco * .55);
       }
     });
   }
 
-  /* sol */
-  if (solForca > 0) {
-    const sx = COLS * .88, sy = ROWS * .14;
-    const raios = ['-', '\\', '|', '/', '-', '\\', '|', '/'];
-    raios.forEach((c, i) => {
-      const a = (i / raios.length) * Math.PI * 2 + Math.sin(t * .0006) * .15;
-      porCelula(sx + Math.cos(a) * 3.4, sy + Math.sin(a) * 2.2, c, '#ffd166', solForca);
-    });
-    porCelula(sx - .5, sy - .5, '@', '#ffe29a', solForca);
-    porCelula(sx + .5, sy - .5, '@', '#ffd166', solForca);
-    porCelula(sx - .5, sy + .5, '@', '#ffd166', solForca);
-    porCelula(sx + .5, sy + .5, '@', '#ffe29a', solForca);
+  /* sol com raios */
+  if (F.sol > 0) {
+    const sx = COLS * .885, sy = ROWS * .15;
+        for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + Math.sin(t * .0005) * .18;
+      porCelula(sx + Math.cos(a) * 4.6, sy + Math.sin(a) * 3.1,
+        ['-', '\\', '|', '/'][i % 4], '#ffd166', F.sol);
+    }
+    texto(sx - 1, sy - 1, '.@@@.', '#ffe29a', F.sol);
+    texto(sx - 1, sy,     '@@@@@', '#ffd166', F.sol);
+    texto(sx - 1, sy + 1, "'@@@'", '#ffb703', F.sol);
   }
 
-  const cx = COLS / 2;
-  const amarraY = ROWS * .70;
+  /* chão de grama em caracteres */
+  const chaoY = Math.round(ROWS * .965);
+  for (let gx = 0; gx < COLS; gx++) {
+    const h = ((gx * 2654435761) >>> 8) % 3;
+    porCelula(gx, chaoY, ['w', 'v', ','][h], h ? '#2f7a45' : '#57a773', .95);
+    if (gx % 3 === 0) porCelula(gx, chaoY - 1, "'", '#3d9955', .8);
+  }
 
-  /* caules convergindo pro laço */
-  FLORES.forEach((f, i) => {
-    const balanco = Math.sin(t * .0011 + i * 1.7) * .45 * abertura;
-    const hx = f.x * COLS + balanco, hy = f.y * ROWS + 3.2 * f.s;
-    f._hx = hx; f._hy = f.y * ROWS;
-    const passos = 26;
+  /* as 15 tulipas, fileira de trás pra frente */
+  for (const f of FLORES) {
+    const abre = suave((F.abertura - f.atraso) / Math.max(.2, 1 - f.atraso));
+    const balanco = Math.sin(t * .0012 + f.fase) * (.35 + abre * .8);
+    const baseX = f.x * COLS;
+    const baseY = f.base * ROWS + 6;
+    const topoY = baseY - f.altura * ROWS;
+    const hx = baseX + balanco;
+
+    /* haste com folhas */
+    const passos = Math.max(6, Math.round(baseY - topoY));
     for (let s = 0; s <= passos; s++) {
       const u = s / passos;
-      const gx = hx + (cx - hx) * u * u;
-      const gy = hy + (amarraY - hy) * u;
-      porCelula(gx, gy, '|', u < .5 ? '#57a773' : '#3d7a52', .95);
-      if (s === 11) porCelula(gx - 1.1, gy, '{', '#7bd88a', .9);
-      if (s === 16) porCelula(gx + 1.1, gy, '}', '#57a773', .9);
+      const gx = hx + (baseX - hx) * u * u;
+      const gy = topoY + 5 + (baseY - topoY - 5) * u;
+      porCelula(gx, gy, '|', u < .5 ? '#57a773' : '#2f7a45');
+      if (Math.abs(u - .45) < .04) texto(gx - 2, gy, '~{', '#57cc5e', .95);
+      if (Math.abs(u - .72) < .04) texto(gx + 1, gy, '}~', '#3d9955', .95);
     }
-  });
 
-  /* papel do buquê */
-  const topoPapel = ROWS * .665, basePapel = ROWS * .94;
-  for (let gy = topoPapel; gy <= basePapel; gy += .92) {
-    const u = (gy - topoPapel) / (basePapel - topoPapel);
-    const meia = COLS * (0.27 - 0.16 * u);
-    for (let gx = cx - meia; gx <= cx + meia; gx += .92) {
-      const borda = Math.abs(gx - cx) > meia - 1.1 || gy < topoPapel + .95;
-      const padrao = ['#', '%', '/'][(Math.floor(gx) + Math.floor(gy)) % 3];
-      porCelula(gx, gy, borda ? '=' : padrao, borda ? '#e75480' : ['#ffd6e0', '#ffc2d6', '#fff0f3'][(Math.floor(gx * 2) + Math.floor(gy)) % 3], .96);
-    }
-  }
-  /* laço */
-  const laco = ['\\   /', ' >X< ', '/   \\'];
-  laco.forEach((linha, dy) => {
-    [...linha].forEach((c, dx) => {
-      if (c !== ' ') porCelula(cx - 2.5 + dx, amarraY - 1 + dy, c, '#ff477e');
-    });
-  });
-  porCelula(cx - 1, amarraY + 2.2, '|', '#ff7096');
-  porCelula(cx + 1, amarraY + 2.2, '|', '#ff7096');
-
-  /* cabeças das tulipas */
-  const molde = MOLDES[abertura < .38 ? 0 : abertura < .78 ? 1 : 2];
-  FLORES.forEach((f, i) => {
-    const escala = f.s * (0.95 + 0.65 * abertura);
-    const cresce = suave((p * 1.6 - i * .05));
-    const s = escala * Math.max(.25, cresce);
+    /* cabeça: molde muda conforme abre */
+    const molde = MOLDES[abre < .35 ? 0 : abre < .75 ? 1 : 2];
+    const s = f.s * (0.92 + 0.22 * abre);
     molde.forEach((linha, dy) => {
       [...linha].forEach((c, dx) => {
         if (c === ' ') return;
-        const cor = c === '@' ? f.cor : c === 'V' ? '#3d7a52'
-          : c === 'o' ? '#ffe29a' : f.clara;
-        porCelula(f._hx + (dx - 2) * s, f._hy + dy * s, c, cor);
+        const cor = c === '#' ? f.cor[0] : c === '@' ? f.cor[1]
+          : c === '%' ? f.cor[2] : c === '*' ? '#ffe29a'
+          : f.cor[2];
+        porCelula(hx + (dx - 5) * s, topoY + dy * s, c, cor);
       });
     });
-    if (abertura > .8 && Math.sin(t * .004 + i * 2.4) > .55) {
-      porCelula(f._hx + 2.6 * s, f._hy - .6, '+', '#ffe29a', .9);
-    }
-  });
-
-  /* chuva que acorda as flores */
-  if (chuvaForca > 0) {
-    for (const g of chuva) {
-      g.y += g.v * .012;
-      if (g.y > 1) { g.y = -0.03; g.x = Math.random(); }
-      porCelula(g.x * COLS, g.y * ROWS, g.c, '#a8d8ff', chuvaForca * .85);
+    if (abre > .85 && Math.sin(t * .004 + f.fase * 3) > .6) {
+      porCelula(hx + 4.5 * s, topoY - 1, '+', '#ffe29a', .9);
     }
   }
 
-  /* pétalas e corações caindo */
+  /* chuva de caracteres acordando os botões */
+  if (F.chuva > 0) {
+    for (const g of chuva) {
+      g.y += g.v * .014;
+      if (g.y > 1) { g.y = -0.03; g.x = Math.random(); }
+      porCelula(g.x * COLS, g.y * ROWS, g.c, '#8ecbff', F.chuva * .9);
+      porCelula(g.x * COLS, g.y * ROWS - 1, '.', '#5aa9e6', F.chuva * .45);
+    }
+  }
+
+  /* pétalas/corações quando abertas (+ festa no final) */
   const festa = t < explosaoAte;
-  const visiveis = Math.floor(petalas.length * clamp01(.15 + p) * (festa ? 1 : .85));
+  const visiveis = Math.floor(petalas.length * clamp01(F.abertura * .8 + (festa ? 1 : 0)));
   petalas.forEach((pt, i) => {
-    pt.y += pt.v * (festa ? 1.7 : 1) * .06;
-    pt.x += Math.sin(t * .0016 + pt.f) * .0009;
+    pt.y += pt.v * (festa ? 1.8 : 1) * .07;
+    pt.x += Math.sin(t * .0016 + pt.f) * .001;
     if (pt.y > 1.05) Object.assign(pt, novaPetala(false));
     if (i < visiveis) porCelula(pt.x * COLS, pt.y * ROWS, pt.c, pt.cor, .9);
   });
@@ -364,10 +395,11 @@ function desenhar(t) {
 let ultimoFrame = 0;
 function loop(t) {
   requestAnimationFrame(loop);
-  if (t - ultimoFrame < 33) return; // ~30fps: leve no celular
+  if (t - ultimoFrame < 33) return;
   ultimoFrame = t;
   desenhar(t);
 }
+
 
 /* ---------------- o código andando ---------------- */
 const codigoEl = document.getElementById('codigo');
