@@ -255,7 +255,7 @@ function desenhar(t){
   /* sequência: 0-2.6 chuva revela | 2.6-6.2 abre (mudo->vivo) | depois fica aberto */
   const revela=suave(s/2.6), abre=suave((s-2.6)/3.6);
   if(abre>=1&&!floresceu){floresceu=true;comecarComentarios();}
-  const bw=Math.min(W*.80,H*.70), bh=bw*GRADE.rows*4.2/(GRADE.cols*3.4);
+  const razao=GRADE.rows*4.2/(GRADE.cols*3.4), bw=Math.min(W*.78,H*.88/razao), bh=bw*razao;
   const bx=(W-bw)/2+Math.sin(t*.0006)*1.5, by=(H-bh)/2+8;
   const esc=.965+.035*abre, dw=bw*esc, dh=bh*esc, dx=bx+(bw-dw)/2, dy=by+(bh-dh)/2;
   /* inclinação igual ao vídeo: topo pra direita, laço embaixo à esquerda (~10°) */
@@ -276,7 +276,7 @@ function desenhar(t){
     if(abre>.25||festa){ctx.fillStyle=p.cor;ctx.globalAlpha=.9;
       ctx.fillText(festa?'♥':p.c,p.x*W,p.y*H);ctx.globalAlpha=1;}});
   const tul=Math.round(15*abre);
-  statsEl.textContent=`${abre>=1?'in bloom':'abrindo…'}   tulips ${tul}/15   petals ${Math.round(90*abre)}   falling ${abre>.25?14:0}\nletters ${GRADE.letters.toLocaleString('pt-BR')}   ·   pra você, Be 🌷`;
+  statsEl.textContent=`${abre>=1?'in bloom':'abrindo…'} · tulips ${tul}/15 · letters ${GRADE.letters.toLocaleString('pt-BR')} · Be 🌷`;
 }
 let ult=0;
 (function loop(t){requestAnimationFrame(loop);if(t-ult<33)return;ult=t;desenhar(t);})(performance.now());
@@ -373,3 +373,69 @@ document.getElementById('btn-declaracao').addEventListener('click',()=>{
 });
 document.getElementById('btn-fechar-declaracao').addEventListener('click',()=>{
   document.getElementById('declaracao-fundo').hidden=true;});
+
+/* ===== trilha romântica ORIGINAL estilo anos 60 (Web Audio, sem gravação) =====
+   arpejo de caixinha de música sobre I–vi–IV–V, melodia própria, em loop.
+   Só começa após toque no botão (autoplay é bloqueado pelos navegadores). */
+const btnMusica=document.getElementById('btn-musica');
+let actx=null,master=null,musicaTimer=null,passo=0,proximaNota=0,tocando=false;
+const mf=m=>440*Math.pow(2,(m-69)/12);
+/* acordes (midi): Cmaj7, Am7, Fmaj7, G7 */
+const ACORDES=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]];
+const BAIXOS=[48,45,41,43];
+/* melodia original, um compasso por acorde (null = pausa), colcheias */
+const MELODIA=[
+ [76,null,74,72,null,74,76,null],
+ [76,null,72,null,69,null,72,null],
+ [77,null,76,74,72,null,74,null],
+ [74,null,71,null,74,76,79,null]];
+const PADRAO=[0,1,2,3,2,1,2,3];
+function nota(freq,quando,dur,vol,tipo){
+  const o=actx.createOscillator(),o2=actx.createOscillator(),g=actx.createGain();
+  o.type=tipo||'sine';o.frequency.value=freq;
+  o2.type='sine';o2.frequency.value=freq*3; /* harmônico de caixinha de música */
+  const g2=actx.createGain();g2.gain.value=.18;
+  g.gain.setValueAtTime(0,quando);
+  g.gain.linearRampToValueAtTime(vol,quando+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,quando+dur);
+  o.connect(g);o2.connect(g2);g2.connect(g);g.connect(master);
+  o.start(quando);o2.start(quando);o.stop(quando+dur+.05);o2.stop(quando+dur+.05);
+}
+function agendar(){
+  const colcheia=60/72/2; /* 72 bpm */
+  while(proximaNota<actx.currentTime+.35){
+    const compasso=(passo/8|0)%4, pos=passo%8, acorde=ACORDES[compasso];
+    nota(mf(acorde[PADRAO[pos]]+12),proximaNota,1.1,.10);
+    if(pos===0||pos===4)nota(mf(BAIXOS[compasso]),proximaNota,1.6,.14,'triangle');
+    if(pos===0)nota(mf(acorde[0]),proximaNota,2.6,.035,'triangle');
+    const mel=MELODIA[compasso][pos];
+    if(mel)nota(mf(mel+12),proximaNota,1.5,.13);
+    proximaNota+=colcheia;passo++;
+  }
+}
+async function alternarMusica(){
+  if(!actx){
+    actx=new (window.AudioContext||window.webkitAudioContext)();
+    master=actx.createGain();master.gain.value=0;
+    const eco=actx.createDelay(1);eco.delayTime.value=.28;
+    const fb=actx.createGain();fb.gain.value=.22;
+    const ecoVol=actx.createGain();ecoVol.gain.value=.25;
+    master.connect(actx.destination);master.connect(eco);eco.connect(fb);fb.connect(eco);
+    eco.connect(ecoVol);ecoVol.connect(actx.destination);
+  }
+  if(!tocando){
+    await actx.resume();
+    tocando=true;passo=0;proximaNota=actx.currentTime+.06;
+    master.gain.cancelScheduledValues(actx.currentTime);
+    master.gain.linearRampToValueAtTime(.5,actx.currentTime+1.2);
+    agendar();musicaTimer=setInterval(agendar,120);
+    btnMusica.textContent='❚❚ pausar';btnMusica.setAttribute('aria-pressed','true');
+  }else{
+    tocando=false;clearInterval(musicaTimer);
+    master.gain.cancelScheduledValues(actx.currentTime);
+    master.gain.linearRampToValueAtTime(0,actx.currentTime+.5);
+    setTimeout(()=>{if(!tocando)actx.suspend();},600);
+    btnMusica.textContent='♪ tocar';btnMusica.setAttribute('aria-pressed','false');
+  }
+}
+btnMusica.addEventListener('click',alternarMusica);
