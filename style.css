@@ -60,3 +60,12 @@ body{background:#000;color:#e8e8e8;font-family:"VT323","Courier New",ui-monospac
  #controles button{padding:8px 6px}
  #credito{padding:3px 0 5px}
 }
+
+/* v12: dica discreta pra música começar no primeiro toque */
+#dica-musica{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;
+ pointer-events:none;white-space:nowrap;font-size:15px;color:#ffd6e0;
+ background:rgba(20,16,28,.72);border:1px solid #ff709655;border-radius:999px;
+ padding:3px 14px 5px;text-shadow:0 0 6px #ff709655;
+ opacity:1;transition:opacity .6s ease;animation:dica-pulsa 2.2s ease-in-out infinite}
+#dica-musica.some{opacity:0;animation:none}
+@keyframes dica-pulsa{0%,100%{opacity:.65}50%{opacity:1}}

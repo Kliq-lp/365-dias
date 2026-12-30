@@ -375,21 +375,77 @@ document.getElementById('btn-fechar-declaracao').addEventListener('click',()=>{
   document.getElementById('declaracao-fundo').hidden=true;});
 
 /* ===== trilha romântica ORIGINAL estilo anos 60 (Web Audio, sem gravação) =====
-   arpejo de caixinha de música sobre I–vi–IV–V, melodia própria, em loop.
-   Só começa após toque no botão (autoplay é bloqueado pelos navegadores). */
+   arpejo de caixinha de música em Fá maior em loop, com a melodia
+   8-bit (square wave, PARTITURA_8BIT) misturada por cima.
+   Começa no primeiro toque/clique em qualquer lugar da página
+   (autoplay puro é bloqueado pelos navegadores); botão ♪ pausa/toca. */
 const btnMusica=document.getElementById('btn-musica');
-let actx=null,master=null,musicaTimer=null,passo=0,proximaNota=0,tocando=false;
+let actx=null,master=null,bus8bit=null,musicaTimer=null,passo=0,proximaNota=0,tocando=false;
 const mf=m=>440*Math.pow(2,(m-69)/12);
-/* acordes (midi): Cmaj7, Am7, Fmaj7, G7 */
-const ACORDES=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]];
-const BAIXOS=[48,45,41,43];
-/* melodia original, um compasso por acorde (null = pausa), colcheias */
-const MELODIA=[
- [76,null,74,72,null,74,76,null],
- [76,null,72,null,69,null,72,null],
- [77,null,76,74,72,null,74,null],
- [74,null,71,null,74,76,79,null]];
+/* trilha anos 60 em Fá maior, um acorde por compasso do tema (17-24):
+   F, C, Dm, F, F, Bb, Gm, C */
+const ACORDES=[[53,57,60,64],[55,59,60,64],[57,60,62,65],[53,57,60,64],
+               [53,57,60,64],[58,62,65,69],[55,58,62,65],[55,59,60,64]];
+const BAIXOS=[41,48,50,41,41,46,43,48];
 const PADRAO=[0,1,2,3,2,1,2,3];
+/* ===== melodia 8-bit POR CIMA da trilha (square wave) =====
+   Tema de "Onde o Meu Coração Descansa" (Carlos Eduardo), transcrito da
+   partitura: linha do soprano, compassos 17-24, Fá maior, q=64
+   (III - A primeira luz). Cada nota é
+   [início em colcheias, nota MIDI, duração em colcheias].
+   Leitura conferida na grade: 17) pausa C5 A4 F4 G4 | 18) G4. A4 G4 E4 |
+   19) F4 A4 D5 C5 | 20) C5(min) A4 F4 | 21) A4 C5 F5 E5 |
+   22) D5. C5 Bb4 A4 | 23) G4 Bb4 E5 D5 | 24) C5 A4 F4(min).
+   O clímax (Ré maior, compassos 53-55: A4 D5 F#5 E5 | G5. F#5 E5 D5 |
+   E5 sustentado) ficou fora do loop pra manter o fundo em Fá maior. */
+const PARTITURA_8BIT={
+  bpm:64,
+  loopColcheias:64, /* 8 compassos de 8 colcheias */
+  notas:[
+    [1,72,1],
+    [2,69,2],
+    [4,65,2],
+    [6,67,2],
+    [8,67,3],
+    [11,69,1],
+    [12,67,2],
+    [14,64,2],
+    [16,65,2],
+    [18,69,2],
+    [20,74,2],
+    [22,72,2],
+    [24,72,4],
+    [28,69,2],
+    [30,65,2],
+    [32,69,2],
+    [34,72,2],
+    [36,77,2],
+    [38,76,2],
+    [40,74,3],
+    [43,72,1],
+    [44,70,2],
+    [46,69,2],
+    [48,67,2],
+    [50,70,2],
+    [52,76,2],
+    [54,74,2],
+    [56,72,2],
+    [58,69,2],
+    [60,65,4]
+  ]
+};
+const MAPA_8BIT=new Map(PARTITURA_8BIT.notas.map(n=>[n[0],n]));
+function nota8bit(freq,quando,dur){
+  const o=actx.createOscillator(),g=actx.createGain();
+  o.type='square';o.frequency.value=freq;
+  const fim=quando+Math.max(dur-.03,.05);
+  g.gain.setValueAtTime(0,quando);
+  g.gain.linearRampToValueAtTime(.045,quando+.006); /* ataque seco de 8-bit */
+  g.gain.setValueAtTime(.045,Math.max(quando+.006,fim-.04));
+  g.gain.linearRampToValueAtTime(0,fim);
+  o.connect(g);g.connect(bus8bit);
+  o.start(quando);o.stop(fim+.02);
+}
 function nota(freq,quando,dur,vol,tipo){
   const o=actx.createOscillator(),o2=actx.createOscillator(),g=actx.createGain();
   o.type=tipo||'sine';o.frequency.value=freq;
@@ -402,18 +458,26 @@ function nota(freq,quando,dur,vol,tipo){
   o.start(quando);o2.start(quando);o.stop(quando+dur+.05);o2.stop(quando+dur+.05);
 }
 function agendar(){
-  const colcheia=60/72/2; /* 72 bpm */
+  const colcheia=60/PARTITURA_8BIT.bpm/2;
   while(proximaNota<actx.currentTime+.35){
-    const compasso=(passo/8|0)%4, pos=passo%8, acorde=ACORDES[compasso];
+    const compasso=(passo/8|0)%ACORDES.length, pos=passo%8, acorde=ACORDES[compasso];
     nota(mf(acorde[PADRAO[pos]]+12),proximaNota,1.1,.10);
     if(pos===0||pos===4)nota(mf(BAIXOS[compasso]),proximaNota,1.6,.14,'triangle');
     if(pos===0)nota(mf(acorde[0]),proximaNota,2.6,.035,'triangle');
-    const mel=MELODIA[compasso][pos];
-    if(mel)nota(mf(mel+12),proximaNota,1.5,.13);
+    const n8=MAPA_8BIT.get(passo%PARTITURA_8BIT.loopColcheias);
+    if(n8)nota8bit(mf(n8[1]),proximaNota,n8[2]*colcheia);
     proximaNota+=colcheia;passo++;
   }
 }
-async function alternarMusica(){
+const dicaMusica=document.getElementById('dica-musica');
+let musicaIniciada=false,ignorarCliqueMusica=false;
+function esconderDica(){
+  if(!dicaMusica)return;
+  dicaMusica.classList.add('some');
+  setTimeout(()=>{dicaMusica.hidden=true;},700);
+}
+async function tocarMusica(){
+  if(tocando)return;
   if(!actx){
     actx=new (window.AudioContext||window.webkitAudioContext)();
     master=actx.createGain();master.gain.value=0;
@@ -422,20 +486,44 @@ async function alternarMusica(){
     const ecoVol=actx.createGain();ecoVol.gain.value=.25;
     master.connect(actx.destination);master.connect(eco);eco.connect(fb);fb.connect(eco);
     eco.connect(ecoVol);ecoVol.connect(actx.destination);
+    const filtro8=actx.createBiquadFilter();filtro8.type='lowpass';filtro8.frequency.value=3200;
+    bus8bit=actx.createGain();bus8bit.gain.value=1;
+    bus8bit.connect(filtro8);filtro8.connect(master);
   }
-  if(!tocando){
-    await actx.resume();
-    tocando=true;passo=0;proximaNota=actx.currentTime+.06;
-    master.gain.cancelScheduledValues(actx.currentTime);
-    master.gain.linearRampToValueAtTime(.5,actx.currentTime+1.2);
-    agendar();musicaTimer=setInterval(agendar,120);
-    btnMusica.textContent='❚❚ pausar';btnMusica.setAttribute('aria-pressed','true');
-  }else{
-    tocando=false;clearInterval(musicaTimer);
+  tocando=true; /* marca já, pra toques rápidos não agendarem em dobro */
+  try{await actx.resume();}catch(e){tocando=false;musicaIniciada=false;return;}
+  if(!tocando)return; /* pausou enquanto o navegador liberava o áudio */
+  passo=0;proximaNota=actx.currentTime+.06;
+  master.gain.cancelScheduledValues(actx.currentTime);
+  master.gain.linearRampToValueAtTime(.5,actx.currentTime+1.2);
+  agendar();clearInterval(musicaTimer);musicaTimer=setInterval(agendar,120);
+  btnMusica.textContent='❚❚ pausar';btnMusica.setAttribute('aria-pressed','true');
+}
+function pausarMusica(){
+  if(!tocando)return;
+  tocando=false;clearInterval(musicaTimer);
+  if(actx&&master){
     master.gain.cancelScheduledValues(actx.currentTime);
     master.gain.linearRampToValueAtTime(0,actx.currentTime+.5);
-    setTimeout(()=>{if(!tocando)actx.suspend();},600);
-    btnMusica.textContent='♪ tocar';btnMusica.setAttribute('aria-pressed','false');
+    setTimeout(()=>{if(!tocando&&actx)actx.suspend();},600);
   }
+  btnMusica.textContent='♪ tocar';btnMusica.setAttribute('aria-pressed','false');
 }
-btnMusica.addEventListener('click',alternarMusica);
+/* primeiro toque/clique (ou tecla) em QUALQUER lugar: a música começa.
+   Depois de pausar no botão, tocar na página NÃO religa sozinho. */
+function primeiroToque(e){
+  if(musicaIniciada)return;
+  musicaIniciada=true;
+  esconderDica();
+  /* se o primeiro toque foi no próprio botão, o click que vem em seguida
+     não pode pausar o que acabou de começar */
+  if(e.target&&e.target.closest&&e.target.closest('#btn-musica'))ignorarCliqueMusica=true;
+  tocarMusica();
+}
+document.addEventListener('pointerdown',primeiroToque);
+document.addEventListener('keydown',primeiroToque);
+btnMusica.addEventListener('click',()=>{
+  if(ignorarCliqueMusica){ignorarCliqueMusica=false;return;}
+  musicaIniciada=true;esconderDica();
+  if(tocando)pausarMusica();else tocarMusica();
+});
