@@ -102,15 +102,15 @@ const ESPECIAIS = {
   1:   'Hoje é o dia um do nosso para sempre, Rebeca. Comecei esse diário porque já sabia que era você. Te amo, Rebeca. ❤️',
   7:   'Hoje faz uma semana de nós e meu coração já tinha certeza: é você, Rebeca.',
   30:  'Hoje faz um mês ao seu lado e eu já não imagino a vida sem você.',
-  50:  'Hoje são cinquenta dias te amando, e cada um valeu ouro.',
-  74:  'Hoje, Rebeca, fiquei pensando que amanhã é 14 de março... e eu nem imaginava o apelido que estava pra nascer.',
-  75:  'Hoje, 14 de março, a Neyri chamou a namorada dela de princesinha. Eu vi o seu jeitinho ouvindo aquilo e percebi que você também queria ser chamada assim, Rebeca.',
-  76:  'Hoje tomei coragem: a partir desse dia comecei a te chamar de princesinha também — e combinou demais com você.',
+  49:  'Hoje, em fevereiro, percebi que Rebeca já era nome grande demais pra tanta intimidade... um apelido estava nascendo.',
+  50:  'Hoje, aqui em fevereiro, comecei a te chamar de Be — saiu sem pensar e pegou de um jeito que virou seu nome no meu coração. Te amo, Be. ❤️',
+  51:  'Hoje só de falar "Be" eu já sorri sozinho. Pegou mesmo, Be.',
+  74:  'Hoje, Be, fiquei pensando que amanhã é 14 de março... e eu nem imaginava o apelido que estava pra nascer.',
+  75:  'Hoje, 14 de março, a Neyri chamou a namorada dela de princesinha. Eu vi o seu jeitinho ouvindo aquilo e percebi que você também queria ser chamada assim, Be.',
+  76:  'Hoje tomei coragem: a partir desse dia comecei a te chamar de princesinha também, Be — e combinou demais com você.',
   77:  'Hoje te chamei de minha princesinha de novo e você sorriu. Desde então é assim, e pra sempre, viu?',
   100: 'Hoje são cem dias de nós, minha princesinha! Se eu pudesse, te dava cem buquês hoje.',
-  110: 'Hoje percebi que até aqui eu ainda te chamava de Rebeca, minha princesinha... mas um apelido novo estava chegando.',
-  111: 'Hoje comecei a te chamar de Be — e o apelido pegou de um jeito que virou seu nome no meu coração, minha princesinha. Te amo, Be. ❤️',
-  112: 'Hoje só de falar "Be" eu já sorri sozinho. Pegou mesmo, princesinha.',
+  111: 'Hoje, Be, minha princesinha, confirmei de novo: seus apelidos são meu jeito favorito de dizer te amo.',
   150: 'Hoje são cento e cinquenta dias, Be, e meu amor só aprendeu a crescer, minha princesinha.',
   200: 'Hoje são duzentos dias do seu lado, Be: a melhor decisão da minha vida, princesinha.',
   250: 'Hoje são duzentos e cinquenta dias e você continua sendo meu lugar favorito, Be, minha princesinha.',
@@ -148,11 +148,11 @@ function gerarComentarios() {
     usados.add(texto);
     lista.push(texto);
   }
-  // linha do tempo dos apelidos: Rebeca -> princesinha (dia 75, 14 de março) -> Be (dia 111)
+  // linha do tempo dos apelidos: Rebeca -> Be (dia 50, fevereiro) -> princesinha (dia 75, 14 de março, Neyri)
   for (let i = 0; i < lista.length; i++) {
     const dia = i + 1;
-    if (dia < 75) lista[i] = lista[i].replace(/\bBe\b/g, 'Rebeca').replace(/minha princesinha/g, 'Rebeca').replace(/princesinha/g, 'Rebeca');
-    else if (dia < 111) lista[i] = lista[i].replace(/\bBe\b/g, 'princesinha');
+    if (dia < 50) lista[i] = lista[i].replace(/\bBe\b/g, 'Rebeca').replace(/minha princesinha/g, 'Rebeca').replace(/princesinha/g, 'Rebeca');
+    else if (dia < 75) lista[i] = lista[i].replace(/minha princesinha/g, 'Be').replace(/princesinha/g, 'Be');
   }
   for (const [dia, texto] of Object.entries(ESPECIAIS)) lista[Number(dia) - 1] = texto;
   return lista;
